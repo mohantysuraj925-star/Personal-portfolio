@@ -1,0 +1,38 @@
+.experience{
+padding:120px 24px;
+}
+
+.experience .container{
+max-width:900px;
+margin:auto;
+}
+
+.experience h2{
+font-size:42px;
+margin-bottom:40px;
+color:#22c55e;
+}
+
+.timeline{
+display:flex;
+flex-direction:column;
+gap:24px;
+}
+
+.item{
+padding:28px;
+background:rgba(255,255,255,.05);
+border-radius:20px;
+border-left:4px solid #22c55e;
+}
+
+.item span{
+display:block;
+margin:10px 0;
+color:#38bdf8;
+}
+
+.item p{
+color:#cbd5e1;
+line-height:1.8;
+}

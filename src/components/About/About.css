@@ -1,0 +1,20 @@
+.about{
+  padding:120px 24px;
+}
+
+.about .container{
+  max-width:1000px;
+  margin:auto;
+}
+
+.about h2{
+  font-size:42px;
+  margin-bottom:30px;
+  color:#22c55e;
+}
+
+.about p{
+  color:#cbd5e1;
+  line-height:1.9;
+  margin-bottom:18px;
+}
