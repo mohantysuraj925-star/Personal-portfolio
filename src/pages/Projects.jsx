@@ -1,160 +1,303 @@
+﻿import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import "./Projects.css";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { FaGithub, FaExternalLinkAlt, FaInfoCircle, FaTimes, FaCheckCircle, FaProjectDiagram, FaTools } from "react-icons/fa";
 
 export default function Projects() {
+  const [filter, setFilter] = useState("All");
+  const [active, setActive] = useState(null);
 
-const projects=[
+  useEffect(() => {
+    if (active) {
+      document.body.style.overflow = "hidden";
+      const onKey = (e) => { if (e.key === "Escape") setActive(null); };
+      window.addEventListener("keydown", onKey);
+      return () => {
+        document.body.style.overflow = "";
+        window.removeEventListener("keydown", onKey);
+      };
+    } else {
+      document.body.style.overflow = "";
+    }
+  }, [active]);
 
-{
-title:"SK AI Student Search",
-tech:"HTML • CSS • JavaScript",
-desc:"Student search application developed and deployed using WebIntoApp with cloud hosting.",
-live:"https://sk-ai-student-search.netlify.app/",
-github:"https://github.com/mohantysuraj925-star/SK-AI"
-},
+  const projects = [
+    {
+      title: "EDUVERSE",
+      category: "Full-Stack",
+      tech: "Next.js 14 • TypeScript • FastAPI • PostgreSQL",
+      arch: "Next.js 14 (Vercel) → FastAPI REST + JWT → PostgreSQL (Render)",
+      desc: "Full-stack AI-powered academic workspace for school and college students with offline-first notes, study planner, exam countdowns, and question-paper analyzer.",
+      live: "https://eduverse-seven-weld.vercel.app/",
+      image: "/projects/Screenshot 2026-11-26 190053.png",
+      problem: "Students juggle scattered PDFs, notes, exam dates, and study timers across disconnected apps with ads and paywalls.",
+      solved: "Fixed SQLite/PostgreSQL driver compatibility (psycopg2), PDF magic-byte validation, rate-limit tuning, and verified 10 concurrent browser users with 0 JS errors.",
+      highlights: [
+        "15+ integrated study modules including Notes, Planner, Exam Center, Question Paper Analyzer, and AI Assistant",
+        "FastAPI + PostgreSQL backend with JWT authentication, dynamic math captcha, and role-based analytics",
+        "Terracotta Bento & Warm Paper themes with smooth Framer Motion transitions and offline-ready notes"
+      ]
+    },
+    {
+      title: "Coffee House",
+      category: "Full-Stack",
+      tech: "React • Django • Python",
+      arch: "React UI (Vercel) → Django Backend → SQLite / REST API",
+      desc: "Full Stack Coffee House project with modern UI, backend integration and responsive design.",
+      live: "https://coffee-house-app.vercel.app/",
+      github: "https://github.com/mohantysuraj925-star/coffee-house-fullstack",
+      image: "/projects/Screenshot 2026-11-26 190148.png",
+      problem: "Local cafes need a fast, mobile-first menu showcase and order/inquiry workflow.",
+      solved: "Structured reusable menu cards and connected frontend views cleanly with Django endpoints.",
+      highlights: [
+        "React frontend paired with Python Django backend APIs",
+        "Responsive product cards, smooth navigation, and clean menu browsing"
+      ]
+    },
+    {
+      title: "Green Earth",
+      category: "Frontend & Tools",
+      tech: "React • JavaScript",
+      arch: "React SPA → Component CSS → Vercel Edge Hosting",
+      desc: "Responsive environmental awareness website with clean UI and reusable components.",
+      live: "https://green-earth-project-theta.vercel.app/",
+      github: "https://github.com/mohantysuraj925-star/Green-Earth-Project",
+      image: "/projects/Screenshot 2026-11-26 190252.png",
+      problem: "Environmental campaigns often lack engaging, structured web storytelling.",
+      solved: "Built responsive multi-section layouts with zero horizontal overflow across mobile and desktop.",
+      highlights: [
+        "Modular React components with clean visual hierarchy",
+        "Mobile-responsive layout optimized for fast loading on Vercel"
+      ]
+    },
+    {
+      title: "Typing Storm",
+      category: "Frontend & Tools",
+      tech: "React • JavaScript",
+      arch: "React Hooks State → Real-Time Keystroke Timer → Netlify",
+      desc: "Modern typing speed practice website with responsive UI and performance optimization.",
+      live: "https://typingstorm.netlify.app/",
+      github: "https://github.com/mohantysuraj925-star/Typing",
+      image: "/projects/Screenshot 2026-11-26 190411.png",
+      problem: "Learners need a distraction-free typing speed trainer that works smoothly in any browser.",
+      solved: "Eliminated input lag on rapid keystrokes by optimizing state updates for live WPM & accuracy.",
+      highlights: [
+        "Real-time WPM and accuracy calculation",
+        "Clean keyboard-focused interface with instant feedback"
+      ]
+    },
+    {
+      title: "SK AI Student Search",
+      category: "Frontend & Tools",
+      tech: "HTML • CSS • JavaScript",
+      arch: "HTML/CSS/JS → WebIntoApp Android Packaging → Netlify",
+      desc: "Student search application developed and deployed using WebIntoApp with cloud hosting.",
+      live: "https://sk-ai-student-search.netlify.app/",
+      github: "https://github.com/mohantysuraj925-star/SK-AI",
+      image: "/projects/Screenshot 2026-11-26 190437.png",
+      problem: "Students on mobile devices need quick access to study search utilities.",
+      solved: "Kept bundle lightweight so it runs smoothly both in browsers and inside Android WebView.",
+      highlights: [
+        "Lightweight HTML/CSS/JS build packaged for web and Android WebIntoApp",
+        "Fast cloud-hosted search UI"
+      ]
+    },
+    {
+      title: "Indian Scientific Calculator",
+      category: "Frontend & Tools",
+      tech: "HTML • CSS • JavaScript",
+      arch: "Vanilla JS Math Engine → Offline-Ready UI → Netlify",
+      desc: "Offline scientific calculator with premium Indian flag inspired interface.",
+      live: "https://indian-calculator-s-m.netlify.app/",
+      github: "https://github.com/mohantysuraj925-star/indian-calculator-s-m",
+      image: "/projects/Screenshot 2026-11-26 190512.png",
+      problem: "Students need reliable scientific calculations offline with an intuitive layout.",
+      solved: "Handled edge cases in chained scientific expressions and button state feedback cleanly.",
+      highlights: [
+        "Supports trigonometric, logarithmic, and scientific operations offline",
+        "Custom Indian tricolor-inspired responsive UI"
+      ]
+    }
+  ];
 
-{
-title:"Typing Storm",
-tech:"React • JavaScript",
-desc:"Modern typing speed practice website with responsive UI and performance optimization.",
-live:"https://typingstorm.netlify.app/",
-github:"https://github.com/mohantysuraj925-star/Typing"
-},
+  const categories = ["All", "Full-Stack", "Frontend & Tools"];
+  const visible = filter === "All" ? projects : projects.filter((p) => p.category === filter);
 
-{
-title:"Indian Scientific Calculator",
-tech:"HTML • CSS • JavaScript",
-desc:"Offline scientific calculator with premium Indian flag inspired interface.",
-live:"https://indian-calculator-s-m.netlify.app/",
-github:"https://github.com/mohantysuraj925-star/indian-calculator-s-m"
-},
+  return (
+    <section id="projects" className="projects">
+      <div className="projects-header-centered">
+        <span>MY WORK</span>
+        <h2 className="featured-projects-heading">Featured Projects</h2>
+        <p>A collection of projects focused on responsive UI, performance and modern web development.</p>
+        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "10px", marginTop: "18px" }}>
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setFilter(cat)}
+              style={{
+                padding: "8px 18px", borderRadius: "999px", fontSize: "13px", fontWeight: 700, cursor: "pointer",
+                border: filter === cat ? "1px solid rgba(56,189,248,0.85)" : "1px solid rgba(255,255,255,0.16)",
+                background: filter === cat ? "linear-gradient(135deg,#0284c7,#06b6d4)" : "#0f172a",
+                color: "#fff", transition: "all .25s ease"
+              }}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
 
-{
-title:"Green Earth",
-tech:"React • JavaScript",
-desc:"Responsive environmental awareness website with clean UI and reusable components.",
-live:"https://green-earth-project-theta.vercel.app",
-github:"https://github.com/mohantysuraj925-star/Green-Earth-Project"
-},
+      <div className="projects-grid">
+        {visible.map((project, index) => (
+          <div className={`project-card project-card-${index + 1}`} key={project.title}>
+            <div className="project-image">
+              <img src={project.image} alt={`${project.title} preview`} className="project-screenshot" loading="lazy" />
+              <span
+                style={{
+                  position: "absolute", top: "12px", right: "12px", zIndex: 3,
+                  display: "inline-flex", alignItems: "center", gap: "6px",
+                  padding: "4px 10px", borderRadius: "999px",
+                  backgroundColor: "rgba(6, 12, 24, 0.85)", border: "1px solid rgba(52, 211, 153, 0.45)",
+                  color: "#6ee7b7", fontSize: "11px", fontWeight: 700
+                }}
+              >
+                <span style={{ width: "7px", height: "7px", borderRadius: "50%", backgroundColor: "#10b981" }} />
+                Live
+              </span>
+              <h3 className="project-title">{project.title}</h3>
+            </div>
+            <div className="project-content">
+              <h4>{project.tech}</h4>
+              <p>{project.desc}</p>
+              <div className="project-buttons">
+                <a className="live-demo-button" href={project.live} target="_blank" rel="noreferrer">
+                  <FaExternalLinkAlt /> Live Demo
+                </a>
+                {project.github && (
+                  <a href={project.github} target="_blank" rel="noreferrer">
+                    <FaGithub /> Source
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setActive(project)}
+                  style={{
+                    display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px",
+                    minHeight: "44px", padding: "0 14px", borderRadius: "12px",
+                    border: "1px solid rgba(56,189,248,0.35)", background: "rgba(56,189,248,0.1)",
+                    color: "#7dd3fc", fontSize: "13px", fontWeight: 700, cursor: "pointer"
+                  }}
+                >
+                  <FaInfoCircle /> Details
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
 
-{
-title:"Coffee House",
-tech:"React • Django • Python",
-desc:"Full Stack Coffee House project with modern UI, backend integration and responsive design.",
-live:"https://coffee-house-app.vercel.app/",
-github:"https://github.com/mohantysuraj925-star/coffee-house-fullstack"
-}
-
-];
-
-return(
-
-<section id="projects" className="projects">
-
-<div className="projects-header-centered">
-
-<span>MY WORK</span>
-
-<h2 className="featured-projects-heading">
-Featured Projects
-</h2>
-
-<p>
-A collection of projects focused on responsive UI,
-performance and modern web development.
-</p>
-
-</div>
-
-<div className="projects-grid">
-
-{
-
-projects.map((project,index)=>(
-
-<div className={`project-card project-card-${index + 1}`} key={index}>
-
-<div className="project-image">
-
-<div className="mockup-frame" aria-hidden="true">
-
-<div className="mockup-toolbar">
-<span></span>
-<span></span>
-<span></span>
-<span className="mockup-urlbar"></span>
-</div>
-
-<div className="mockup-screen">
-
-<div className="mockup-sidebar"></div>
-<div className="mockup-lines">
-<span></span>
-<span></span>
-<span></span>
-</div>
-
-</div>
-
-</div>
-
-<h3 className="project-title">
-{project.title}
-</h3>
-
-</div>
-
-<div className="project-content">
-
-<h4>
-{project.tech}
-</h4>
-
-<p>
-{project.desc}
-</p>
-
-<div className="project-buttons">
-
-<a
-className="live-demo-button"
-href={project.live}
-target="_blank"
-rel="noreferrer"
->
-
-<FaExternalLinkAlt/>
-
-Live Demo
-
-</a>
-
-<a
-href={project.github}
-target="_blank"
-rel="noreferrer"
->
-
-<FaGithub/>
-
-Source Code
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-))
-
-}
-
-</div>
-
-</section>
-
-);
-
+      {active && createPortal(
+        <div
+          onClick={() => setActive(null)}
+          style={{
+            position: "fixed", inset: 0, zIndex: 999999,
+            backgroundColor: "rgba(3, 7, 18, 0.9)", backdropFilter: "blur(12px)",
+            display: "flex", alignItems: "center", justifyContent: "center", padding: "20px"
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: "min(680px, 100%)", maxHeight: "88vh", overflowY: "auto",
+              backgroundColor: "#0b1222", border: "1px solid rgba(56,189,248,0.45)",
+              borderRadius: "22px", padding: "26px", color: "#f8fafc",
+              boxShadow: "0 30px 80px rgba(0,0,0,0.85)"
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>
+              <div>
+                <span style={{ fontSize: "11px", fontWeight: 700, color: "#38bdf8", textTransform: "uppercase", letterSpacing: "0.08em" }}>
+                  {active.category} Case Study
+                </span>
+                <h3 style={{ fontSize: "24px", fontWeight: 800, color: "#ffffff", marginTop: "2px" }}>{active.title}</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActive(null)}
+                aria-label="Close details"
+                style={{
+                  width: "36px", height: "36px", borderRadius: "10px",
+                  border: "1px solid rgba(255,255,255,0.2)", backgroundColor: "#1e293b",
+                  color: "#fff", cursor: "pointer", display: "grid", placeItems: "center"
+                }}
+              >
+                <FaTimes />
+              </button>
+            </div>
+            <img
+              src={active.image}
+              alt={active.title}
+              style={{
+                width: "100%", height: "220px", objectFit: "cover", objectPosition: "top center",
+                borderRadius: "14px", border: "1px solid rgba(255,255,255,0.15)", marginBottom: "14px", display: "block"
+              }}
+            />
+            <div style={{ padding: "10px 14px", borderRadius: "10px", backgroundColor: "#111c33", border: "1px solid rgba(56,189,248,0.25)", marginBottom: "14px", fontSize: "12.5px", color: "#7dd3fc", display: "flex", alignItems: "center", gap: "8px" }}>
+              <FaProjectDiagram style={{ flexShrink: 0 }} />
+              <span><strong>Architecture:</strong> {active.arch}</span>
+            </div>
+            <div style={{ marginBottom: "12px" }}>
+              <h4 style={{ fontSize: "14px", fontWeight: 700, color: "#ffffff", marginBottom: "4px" }}>Problem Solved</h4>
+              <p style={{ fontSize: "13.5px", color: "#cbd5e1", lineHeight: 1.6 }}>{active.problem}</p>
+            </div>
+            <div style={{ marginBottom: "14px" }}>
+              <h4 style={{ fontSize: "14px", fontWeight: 700, color: "#69d3b8", marginBottom: "4px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <FaTools /> Engineering Challenge Solved
+              </h4>
+              <p style={{ fontSize: "13.5px", color: "#cbd5e1", lineHeight: 1.6 }}>{active.solved}</p>
+            </div>
+            <div style={{ marginBottom: "20px" }}>
+              <h4 style={{ fontSize: "14px", fontWeight: 700, color: "#ffffff", marginBottom: "8px" }}>Key Highlights</h4>
+              <ul style={{ listStyle: "none", display: "grid", gap: "7px", padding: 0 }}>
+                {active.highlights.map((h) => (
+                  <li key={h} style={{ display: "flex", alignItems: "flex-start", gap: "8px", fontSize: "13.5px", color: "#e2e8f0" }}>
+                    <FaCheckCircle style={{ color: "#38bdf8", marginTop: "3px", flexShrink: 0 }} />
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+              <a
+                href={active.live}
+                target="_blank"
+                rel="noreferrer"
+                style={{
+                  padding: "10px 18px", borderRadius: "10px", background: "linear-gradient(135deg,#0284c7,#06b6d4)",
+                  color: "#fff", fontWeight: 700, fontSize: "13px", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "7px"
+                }}
+              >
+                <FaExternalLinkAlt /> Open Live App
+              </a>
+              {active.github && (
+                <a
+                  href={active.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{
+                    padding: "10px 18px", borderRadius: "10px", backgroundColor: "#1e293b",
+                    border: "1px solid rgba(255,255,255,0.2)", color: "#fff", fontWeight: 700, fontSize: "13px", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "7px"
+                  }}
+                >
+                  <FaGithub /> View Source
+                </a>
+              )}
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
+    </section>
+  );
 }

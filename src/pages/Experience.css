@@ -361,3 +361,7 @@ line-height:1.8;
 
 }
 
+
+.experience{padding:var(--section-space) var(--page-gutter) 72px !important;}
+.experience-title{margin-bottom:40px !important;}
+.timeline-item{margin-bottom:28px !important;}

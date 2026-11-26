@@ -132,3 +132,4 @@
 @media(max-width:600px){
   .hero{gap:34px;padding:calc(var(--nav-height) + 42px) var(--page-gutter) 56px;}.hero-left h1{font-size:clamp(42px,13vw,58px);}.hero-description{font-size:16px;line-height:1.7;}.hero-buttons{flex-direction:column;}.primary-btn,.secondary-btn{width:100%;}.profile-card{width:min(100%,300px);padding:10px;border-radius:23px;}.profile-card img{height:300px;border-radius:15px;}.tech-icons{gap:8px;}.tech-icons span{width:38px;height:38px;font-size:18px;}
 }
+.hero{min-height:auto !important; padding-top:calc(var(--nav-height) + 46px) !important; padding-bottom:54px !important;}

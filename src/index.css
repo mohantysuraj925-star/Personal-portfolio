@@ -3,7 +3,7 @@
 :root{
   --nav-height:88px;
   --page-gutter:clamp(20px,5vw,88px);
-  --section-space:clamp(88px,10vw,148px);
+  --section-space: clamp(54px, 6vw, 78px);
   --surface:#0f172a;
   --surface-strong:#111827;
   --line:rgba(255,255,255,.08);
@@ -146,4 +146,43 @@ p{
 .about-card,.stats div,.timeline-card,.contact-card,.contact-form,.footer{
   backdrop-filter:none!important;
   -webkit-backdrop-filter:none!important;
+}
+
+/* === TIGHT INTERNAL SECTION PADDING === */
+.about, .skills, .projects, .experience, .contact { padding-block: 44px !important; }
+.about-container, .skills-grid, .projects-grid, .timeline, .contact-wrapper { margin-top: 0 !important; }
+.about-title, .skills-title, .projects-header-centered, .experience-title, .contact-title { margin-bottom: 22px !important; }
+.experience-title p, .skills-title p, .contact-title p { margin-top: 8px !important; }
+
+/* === WARM LAMP RIM GLOW === */
+@keyframes lampCardFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+html[data-lamp="on"] .project-card,
+html[data-lamp="on"] .skill-card,
+html[data-lamp="on"] .about-card,
+html[data-lamp="on"] .timeline-card,
+html[data-lamp="on"] .contact-card {
+  border-color: rgba(245, 158, 11, 0.45) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38), 0 0 24px rgba(245, 158, 11, 0.14) !important;
+  animation: lampCardFloat 2.6s ease-in-out infinite;
+}
+
+html[data-lamp="on"] .project-card:hover,
+html[data-lamp="on"] .skill-card:hover,
+html[data-lamp="on"] .about-card:hover,
+html[data-lamp="on"] .timeline-card:hover,
+html[data-lamp="on"] .contact-card:hover {
+  animation-play-state: paused !important;
+  transform: translateY(-10px) scale(1.015) !important;
+  border-color: rgba(56, 189, 248, 0.78) !important;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), 0 0 32px rgba(56, 189, 248, 0.25) !important;
+}
+
+html[data-lamp="on"] .project-card:nth-child(even),
+html[data-lamp="on"] .skill-card:nth-child(even),
+html[data-lamp="on"] .about-card:nth-child(even) {
+  animation-delay: 0.45s;
 }
