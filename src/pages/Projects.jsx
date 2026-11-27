@@ -1,7 +1,7 @@
 ﻿import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import "./Projects.css";
-import { FaGithub, FaExternalLinkAlt, FaInfoCircle, FaTimes, FaCheckCircle, FaProjectDiagram, FaTools } from "react-icons/fa";
+import { FaGithub, FaExternalLinkAlt, FaInfoCircle, FaTimes, FaCheckCircle, FaProjectDiagram, FaTools, FaStar, FaRegStar } from "react-icons/fa";
 
 export default function Projects() {
   const [filter, setFilter] = useState("All");
@@ -23,23 +23,27 @@ export default function Projects() {
 
   const projects = [
     {
-    title: "GARUDA AI Ecosystem",
-    category: "Full-Stack",
-    image: "/projects/garuda.png",
-    description:
-      "Flagship autonomous AI assistant ecosystem (Windows Desktop + Android Companion + Web Portal) engineered to replace mouse & keyboard with 100% hands-free voice control, Barge-In, Virtual Professor PDF engine, and Zero-Leak telemetry. 7+ months of R&D (~9% core milestone).",
-    tech: ["Python", "PyQt", "FastAPI", "Kotlin", "Gemini API", "SQLite"],
-    live: "https://garuda-core-1.onrender.com",
-    role: "Creator & Lead Architect (7+ Months R&D ? ~9% Milestone)",
-    architecture:
-      "Cross-platform engine uniting Windows Desktop (Python/PyQt), Android Companion (Kotlin Cyber-HUD & Voice Orb), and FastAPI Web Portal via a unified portal.db with Google Gemini Live streaming and offline fallback.",
-    challenge:
-      "Preventing unauthorized access to developer telemetry and isolating user API keys across devices.",
-    solution:
-      "Implemented Voice-Passphrase Developer Authentication and Zero-Leak User Isolation so personal chats and API keys stay local while only aggregated license telemetry syncs.",
-  },
+      title: "GARUDA AI Ecosystem",
+      category: "Full-Stack",
+      stars: 5.0,
+      tech: "Python \u2022 PyQt \u2022 FastAPI \u2022 Kotlin \u2022 Gemini API \u2022 SQLite",
+      arch: "Windows Desktop (Python/PyQt) + Android Companion (Kotlin Cyber-HUD) \u2194 FastAPI Web Portal \u2194 Unified portal.db",
+      desc: "Flagship autonomous AI assistant ecosystem engineered to replace mouse & keyboard with 100% hands-free voice control, offline fallback & cross-device sync (7+ months R&D \u2022 ~9% milestone).",
+      live: "https://garuda-core-1.onrender.com",
+      image: "/projects/garuda.png",
+      problem: "Conventional chatbots only reply in text and still force users to rely on a mouse and keyboard, while exposing API keys or personal data in the cloud. GARUDA is being engineered over 7+ months (~9% core milestone completed, with massive future scalability) as a fully autonomous, mouse-and-keyboard-free AI ecosystem across Windows, Android, and Web.",
+      solved: "Designed Voice-Passphrase Developer Authentication and Zero-Leak User Isolation so personal chat history and Gemini API keys remain encrypted locally while only aggregated license telemetry syncs via portal.db. Added Barge-In voice interruption and a Virtual Professor PDF Engine.",
+      highlights: [
+        "How to Use: Open the live GARUDA Web Portal (garuda-core-1.onrender.com), Sign Up or Log In, click Download to get the installer for your system, and start using it ? all remaining details and docs are inside the portal.",
+        "100% Hands-Free Voice & Barge-In: Built to replace mouse and keyboard with instant voice interruption and multi-step autonomous execution.",
+        "Cross-Platform Hybrid Engine: Unites Windows Desktop (Python/PyQt), Android Companion (Kotlin Cyber-HUD & Voice Orb), and FastAPI Web Portal via Gemini API + offline fallback.",
+        "Security & Virtual Professor: Voice-Passphrase Developer Auth, Zero-Leak local user vault, and a Virtual Professor PDF Engine that explains complex documents step-by-step.",
+        "Flagship R&D Roadmap: 7+ months of active engineering with ~9% of the complete autonomous vision built so far."
+      ]
+    },
   {
       title: "EDUVERSE",
+      stars: 4.8,
       category: "Full-Stack",
       tech: "Next.js 14 • TypeScript • FastAPI • PostgreSQL",
       arch: "Next.js 14 (Vercel) → FastAPI REST + JWT → PostgreSQL (Render)",
@@ -56,6 +60,7 @@ export default function Projects() {
     },
     {
       title: "Coffee House",
+      stars: 4.3,
       category: "Full-Stack",
       tech: "React • Django • Python",
       arch: "React UI (Vercel) → Django Backend → SQLite / REST API",
@@ -72,6 +77,7 @@ export default function Projects() {
     },
     {
       title: "Green Earth",
+      stars: 3.8,
       category: "Frontend & Tools",
       tech: "React • JavaScript",
       arch: "React SPA → Component CSS → Vercel Edge Hosting",
@@ -88,6 +94,7 @@ export default function Projects() {
     },
     {
       title: "Typing Storm",
+      stars: 3.8,
       category: "Frontend & Tools",
       tech: "React • JavaScript",
       arch: "React Hooks State → Real-Time Keystroke Timer → Netlify",
@@ -104,6 +111,7 @@ export default function Projects() {
     },
     {
       title: "SK AI Student Search",
+      stars: 3.6,
       category: "Frontend & Tools",
       tech: "HTML • CSS • JavaScript",
       arch: "HTML/CSS/JS → WebIntoApp Android Packaging → Netlify",
@@ -120,6 +128,7 @@ export default function Projects() {
     },
     {
       title: "Indian Scientific Calculator",
+      stars: 3.5,
       category: "Frontend & Tools",
       tech: "HTML • CSS • JavaScript",
       arch: "Vanilla JS Math Engine → Offline-Ready UI → Netlify",
@@ -172,7 +181,15 @@ export default function Projects() {
                 <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#f87171" }} />
                 <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#fbbf24" }} />
                 <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#34d399" }} />
-                <span style={{ marginLeft: "6px", fontSize: "10px", color: "#94a3b8", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{project.live.replace("https://", "").replace(/\/$/, "")}</span>
+                <span style={{ marginLeft: "6px", fontSize: "10px", color: "#94a3b8", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1 }}>{project.live.replace("https://", "").replace(/\/$/, "")}</span>
+                {project.stars && (
+                  <span title={`Engineering Scope: ${project.stars.toFixed(1)} / 5.0`} style={{ display: "inline-flex", alignItems: "center", gap: "2px", fontSize: "10px", fontWeight: 800, color: "#fbbf24", whiteSpace: "nowrap", flexShrink: 0 }}>
+                    {[1, 2, 3, 4, 5].map((n) =>
+                      n <= Math.round(project.stars) ? <FaStar key={n} size={9} /> : <FaRegStar key={n} size={9} style={{ opacity: 0.45 }} />
+                    )}
+                    <span style={{ color: "#fde68a", fontSize: "9.5px", marginLeft: "3px" }}>{project.stars.toFixed(1)}</span>
+                  </span>
+                )}
               </div>
               <img src={project.image} alt={`${project.title} preview`} className="project-screenshot" style={{ top: "24px", height: "calc(100% - 24px)" }} loading="lazy" />
               <span
