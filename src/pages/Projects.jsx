@@ -23,6 +23,22 @@ export default function Projects() {
 
   const projects = [
     {
+    title: "GARUDA AI Ecosystem",
+    category: "Full-Stack",
+    image: "/projects/garuda.png",
+    description:
+      "Flagship autonomous AI assistant ecosystem (Windows Desktop + Android Companion + Web Portal) engineered to replace mouse & keyboard with 100% hands-free voice control, Barge-In, Virtual Professor PDF engine, and Zero-Leak telemetry. 7+ months of R&D (~9% core milestone).",
+    tech: ["Python", "PyQt", "FastAPI", "Kotlin", "Gemini API", "SQLite"],
+    live: "https://garuda-core-1.onrender.com",
+    role: "Creator & Lead Architect (7+ Months R&D ? ~9% Milestone)",
+    architecture:
+      "Cross-platform engine uniting Windows Desktop (Python/PyQt), Android Companion (Kotlin Cyber-HUD & Voice Orb), and FastAPI Web Portal via a unified portal.db with Google Gemini Live streaming and offline fallback.",
+    challenge:
+      "Preventing unauthorized access to developer telemetry and isolating user API keys across devices.",
+    solution:
+      "Implemented Voice-Passphrase Developer Authentication and Zero-Leak User Isolation so personal chats and API keys stay local while only aggregated license telemetry syncs.",
+  },
+  {
       title: "EDUVERSE",
       category: "Full-Stack",
       tech: "Next.js 14 • TypeScript • FastAPI • PostgreSQL",
