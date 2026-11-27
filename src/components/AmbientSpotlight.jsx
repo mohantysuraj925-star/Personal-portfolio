@@ -1,35 +1,27 @@
-import { useEffect } from "react";
+﻿import { useEffect } from "react";
 
 export default function AmbientSpotlight() {
   useEffect(() => {
-    let animationFrame = 0;
-    let pointerX = window.innerWidth / 2;
-    let pointerY = window.innerHeight / 2;
-    let renderedX = pointerX;
-    let renderedY = pointerY;
+    let raf = 0;
+    let x = window.innerWidth / 2;
+    let y = window.innerHeight / 2;
     const root = document.documentElement;
 
-    const renderSpotlight = () => {
-      renderedX += (pointerX - renderedX) * 0.12;
-      renderedY += (pointerY - renderedY) * 0.12;
-      root.style.setProperty(
-        "--spotlight-transform",
-        `translate3d(${renderedX}px, ${renderedY}px, 0)`
-      );
-      animationFrame = requestAnimationFrame(renderSpotlight);
-    };
-
-    const handlePointerMove = (event) => {
-      pointerX = event.clientX;
-      pointerY = event.clientY;
+    const handlePointerMove = (e) => {
+      x = e.clientX;
+      y = e.clientY;
+      if (!raf) {
+        raf = requestAnimationFrame(() => {
+          root.style.setProperty("--spotlight-transform", `translate3d(${x}px, ${y}px, 0)`);
+          raf = 0;
+        });
+      }
     };
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    animationFrame = requestAnimationFrame(renderSpotlight);
-
     return () => {
       window.removeEventListener("pointermove", handlePointerMove);
-      cancelAnimationFrame(animationFrame);
+      if (raf) cancelAnimationFrame(raf);
     };
   }, []);
 

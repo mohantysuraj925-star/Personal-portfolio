@@ -1,5 +1,5 @@
 ﻿import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PullLamp from "./PullLamp";
 import "./Navbar.css";
 
@@ -7,6 +7,8 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState("home");
   const [lampUnlocked, setLampUnlocked] = useState(false);
+  const navRef = useRef(null);
+  useEffect(() => { const fn = (e) => { if (navRef.current && !navRef.current.contains(e.target)) setOpen(false); }; document.addEventListener("mousedown", fn); return () => document.removeEventListener("mousedown", fn); }, []);
 
   const links = [
     { id: "home", name: "Home" },
@@ -61,7 +63,7 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav className="navbar">
+    <nav className="navbar" ref={navRef}>
       <div className="nav-container">
         <div
           className="logo"

@@ -1,6 +1,30 @@
 ﻿import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
+function playSoothingChime(turningOn) {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    if (ctx.state === "suspended") ctx.resume();
+    const now = ctx.currentTime;
+    const notes = turningOn ? [523.25, 659.25] : [523.25, 392.0];
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now + i * 0.08);
+      gain.gain.setValueAtTime(0.001, now + i * 0.08);
+      gain.gain.linearRampToValueAtTime(0.22, now + i * 0.08 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.42);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.08);
+      osc.stop(now + i * 0.08 + 0.45);
+    });
+  } catch {}
+}
+
 export default function PullLamp() {
   const [on, setOn] = useState(false);
   const [pulling, setPulling] = useState(false);
@@ -12,7 +36,11 @@ export default function PullLamp() {
 
   const toggleLamp = () => {
     setPulling(true);
-    setOn((v) => !v);
+    setOn((v) => {
+      const next = !v;
+      playSoothingChime(next);
+      return next;
+    });
     setTimeout(() => setPulling(false), 320);
   };
 
@@ -27,8 +55,8 @@ export default function PullLamp() {
             zIndex: 35,
             pointerEvents: "none",
             background:
-              "radial-gradient(ellipse 55% 45% at 84% 8%, rgba(245, 158, 11, 0.08) 0%, rgba(217, 119, 6, 0.025) 45%, transparent 75%)",
-            transition: "opacity 0.45s ease",
+              "radial-gradient(ellipse 60% 45% at 85% 6%, rgba(251, 191, 36, 0.10) 0%, rgba(245, 158, 11, 0.03) 45%, transparent 75%)",
+            transition: "opacity 0.4s ease",
           }}
         />,
         document.body
@@ -50,7 +78,7 @@ export default function PullLamp() {
         <button
           type="button"
           onClick={toggleLamp}
-          title={on ? "Pull cord to turn off" : "Pull cord to turn on Lamp"}
+          title={on ? "Pull cord to turn off" : "Pull cord to turn on Warm Lamp"}
           aria-label="Toggle desk lamp"
           style={{
             background: "transparent",
@@ -72,7 +100,7 @@ export default function PullLamp() {
               borderRadius: "18px 18px 5px 5px",
               background: on ? "linear-gradient(180deg, #d97706, #92400e)" : "linear-gradient(180deg, #334155, #1e293b)",
               border: "1px solid rgba(255,255,255,0.22)",
-              boxShadow: on ? "0 4px 14px rgba(217, 119, 6, 0.35)" : "0 4px 12px rgba(0,0,0,0.45)",
+              boxShadow: on ? "0 4px 14px rgba(217, 119, 6, 0.45)" : "0 4px 12px rgba(0,0,0,0.45)",
             }}
           />
           <div
@@ -81,7 +109,7 @@ export default function PullLamp() {
               height: "6px",
               borderRadius: "0 0 8px 8px",
               background: on ? "#fcd34d" : "#475569",
-              boxShadow: on ? "0 0 10px 3px rgba(252, 211, 77, 0.35)" : "none",
+              boxShadow: on ? "0 0 12px 4px rgba(252, 211, 77, 0.45)" : "none",
             }}
           />
           <div

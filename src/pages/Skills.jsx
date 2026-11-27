@@ -55,7 +55,7 @@ export default function Skills() {
               <div className="skill-icon">{skill.icon}</div>
               <div>
                 <h3>{skill.name}</h3>
-                <span>{skill.level}</span>
+                <span>{skill.level} {parseInt(skill.level) < 50 ? "? Learning" : ""}</span>
               </div>
               <div className="skill-meter" style={{ "--skill-level": skill.level }} aria-label={`${skill.name} ${skill.level}`}>
                 <span>{skill.level}</span>

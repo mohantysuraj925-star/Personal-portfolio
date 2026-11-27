@@ -152,10 +152,16 @@ export default function Projects() {
         {visible.map((project, index) => (
           <div className={`project-card project-card-${index + 1}`} key={project.title}>
             <div className="project-image">
-              <img src={project.image} alt={`${project.title} preview`} className="project-screenshot" loading="lazy" />
+              <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "24px", zIndex: 3, display: "flex", alignItems: "center", gap: "5px", padding: "0 10px", background: "rgba(7, 11, 20, 0.85)", borderBottom: "1px solid rgba(255,255,255,0.1)" }}>
+                <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#f87171" }} />
+                <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#fbbf24" }} />
+                <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#34d399" }} />
+                <span style={{ marginLeft: "6px", fontSize: "10px", color: "#94a3b8", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{project.live.replace("https://", "").replace(/\/$/, "")}</span>
+              </div>
+              <img src={project.image} alt={`${project.title} preview`} className="project-screenshot" style={{ top: "24px", height: "calc(100% - 24px)" }} loading="lazy" />
               <span
                 style={{
-                  position: "absolute", top: "12px", right: "12px", zIndex: 3,
+                  position: "absolute", top: "32px", right: "10px", zIndex: 3,
                   display: "inline-flex", alignItems: "center", gap: "6px",
                   padding: "4px 10px", borderRadius: "999px",
                   backgroundColor: "rgba(6, 12, 24, 0.85)", border: "1px solid rgba(52, 211, 153, 0.45)",
@@ -165,6 +171,7 @@ export default function Projects() {
                 <span style={{ width: "7px", height: "7px", borderRadius: "50%", backgroundColor: "#10b981" }} />
                 Live
               </span>
+              <span style={{ position: "absolute", top: "32px", left: "10px", zIndex: 3, padding: "4px 9px", borderRadius: "999px", backgroundColor: "rgba(15,23,42,0.88)", border: "1px solid rgba(99,102,241,0.45)", color: "#a5b4fc", fontSize: "10.5px", fontWeight: 700 }}>{project.category}</span>
               <h3 className="project-title">{project.title}</h3>
             </div>
             <div className="project-content">
@@ -172,16 +179,16 @@ export default function Projects() {
               <p>{project.desc}</p>
               <div className="project-buttons">
                 <a className="live-demo-button" href={project.live} target="_blank" rel="noreferrer">
-                  <FaExternalLinkAlt /> Live Demo
+                  <FaExternalLinkAlt style={{ flexShrink: 0 }} /> <span>Live Demo</span>
                 </a>
                 {project.github && (
                   <a href={project.github} target="_blank" rel="noreferrer">
-                    <FaGithub /> Source
+                    <FaGithub style={{ flexShrink: 0 }} /> <span>Source</span>
                   </a>
                 )}
                 <button
                   type="button"
-                  onClick={() => setActive(project)}
+                  className="details-btn-3d" onClick={() => setActive(project)}
                   style={{
                     display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px",
                     minHeight: "44px", padding: "0 14px", borderRadius: "12px",
@@ -189,7 +196,7 @@ export default function Projects() {
                     color: "#7dd3fc", fontSize: "13px", fontWeight: 700, cursor: "pointer"
                   }}
                 >
-                  <FaInfoCircle /> Details
+                  <FaInfoCircle style={{ flexShrink: 0 }} /> <span>Details</span>
                 </button>
               </div>
             </div>
@@ -212,7 +219,7 @@ export default function Projects() {
               width: "min(680px, 100%)", maxHeight: "88vh", overflowY: "auto",
               backgroundColor: "#0b1222", border: "1px solid rgba(56,189,248,0.45)",
               borderRadius: "22px", padding: "26px", color: "#f8fafc",
-              boxShadow: "0 30px 80px rgba(0,0,0,0.85)"
+              boxShadow: "0 30px 80px rgba(0,0,0,0.85)", animation: "modal3DPop 0.35s cubic-bezier(0.16, 1, 0.3, 1)"
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>

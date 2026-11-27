@@ -1,23 +1,58 @@
-﻿import { useState } from "react";
+﻿import { useEffect, useState } from "react";
 import "./Home.css";
 import profile from "../assets/profile.jpg";
 import certificates from "../data/certificates.json";
 import { FaGithub, FaLinkedin, FaEnvelope, FaReact, FaJs, FaPython, FaHtml5, FaCss3Alt, FaGitAlt, FaDownload, FaTimes } from "react-icons/fa";
 
+const ROLES = [
+  "Full-Stack Developer",
+  "UI/UX & Motion Craftsperson",
+  "Python & Next.js Builder",
+];
+
+function getGreeting() {
+  const h = new Date().getHours();
+  if (h < 12) return "GOOD MORNING";
+  if (h < 17) return "GOOD AFTERNOON";
+  return "GOOD EVENING";
+}
+
 export default function Home() {
   const [certOpen, setCertOpen] = useState(false);
+  const [roleIdx, setRoleIdx] = useState(0);
+  const [greet, setGreet] = useState("WELCOME");
   const singleCert = certificates.length === 1 ? certificates[0] : null;
+
+  useEffect(() => {
+    setGreet(getGreeting());
+    const id = setInterval(() => setRoleIdx((i) => (i + 1) % ROLES.length), 2800);
+    return () => clearInterval(id);
+  }, []);
+
+  const techIcons = [
+    { icon: <FaReact />, label: "React.js" },
+    { icon: <FaJs />, label: "JavaScript" },
+    { icon: <FaPython />, label: "Python" },
+    { icon: <FaHtml5 />, label: "HTML5" },
+    { icon: <FaCss3Alt />, label: "CSS3" },
+    { icon: <FaGitAlt />, label: "Git" },
+  ];
 
   return (
     <section id="home" className="hero">
       <div className="hero-left">
-        <p className="hero-tag">WELCOME TO MY PORTFOLIO</p>
-        <div className="availability-pill">
-          <span></span>
-          Open to Internships &amp; Full-Stack Roles &bull; Bhubaneswar / Remote
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "8px" }}>
+          <p className="hero-tag" style={{ margin: 0 }}>{greet} &bull; WELCOME TO MY PORTFOLIO</p>
+          <div className="availability-pill" style={{ margin: 0 }}>
+            <span></span>
+            Open to Internships &amp; Full-Stack Roles &bull; Bhubaneswar / Remote
+          </div>
         </div>
-        <h1>Suraj Kumar<span> Mohanty</span></h1>
-        <h2>Aspiring Full Stack Developer</h2>
+
+        <h1>I&apos;m Suraj Kumar<span> Mohanty</span></h1>
+        <h2 key={roleIdx} style={{ animation: "roleFade 0.45s ease" }}>
+          {ROLES[roleIdx]}
+        </h2>
         <p className="hero-description">
           I build modern, responsive and premium web applications using React, Next.js, Python, JavaScript and modern UI/UX technologies.
         </p>
@@ -39,18 +74,19 @@ export default function Home() {
         </div>
 
         <div className="hero-social">
-          <a href="https://github.com/mohantysuraj925-star" target="_blank" rel="noreferrer"><FaGithub /></a>
-          <a href="https://www.linkedin.com/in/suraj-kumar-mohanty-9a78b6427/" target="_blank" rel="noreferrer"><FaLinkedin /></a>
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mohantysuraj925@gmail.com" target="_blank" rel="noreferrer"><FaEnvelope /></a>
+          <a href="https://github.com/mohantysuraj925-star" target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub /></a>
+          <a href="https://www.linkedin.com/in/suraj-kumar-mohanty-9a78b6427/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedin /></a>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mohantysuraj925@gmail.com" target="_blank" rel="noreferrer" aria-label="Email"><FaEnvelope /></a>
         </div>
       </div>
 
       <div className="hero-right">
-        <div className="profile-card">
+        <div className="profile-card hero-tilt">
           <img src={profile} alt="Suraj Kumar Mohanty" />
           <div className="tech-icons">
-            <span><FaReact /></span><span><FaJs /></span><span><FaPython /></span>
-            <span><FaHtml5 /></span><span><FaCss3Alt /></span><span><FaGitAlt /></span>
+            {techIcons.map((t) => (
+              <span key={t.label} title={t.label} aria-label={t.label}>{t.icon}</span>
+            ))}
           </div>
         </div>
       </div>

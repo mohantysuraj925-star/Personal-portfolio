@@ -5,6 +5,7 @@ import { FaEnvelope, FaPhoneAlt, FaGithub, FaLinkedin, FaPaperPlane, FaCopy, FaC
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [status, setStatus] = useState("");
+  const [sending, setSending] = useState(false);
   const [copied, setCopied] = useState("");
 
   const copyText = (label, text) => {
@@ -13,17 +14,38 @@ export default function Contact() {
     setTimeout(() => setCopied(""), 1800);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
       setStatus("Please fill in your name, email, and message.");
       return;
     }
-    const subj = encodeURIComponent(form.subject.trim() || `Portfolio Inquiry from ${form.name}`);
-    const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
-    window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=mohantysuraj925@gmail.com&su=${subj}&body=${body}`, "_blank", "noopener,noreferrer");
-    setStatus("Gmail opened with your message ready to send!");
-    setForm({ name: "", email: "", subject: "", message: "" });
+    setSending(true);
+    setStatus("Sending message...");
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/mohantysuraj925@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          _subject: form.subject.trim() || `Portfolio Inquiry from ${form.name}`,
+          message: form.message,
+          _captcha: "false",
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && (data.success === "true" || data.success === true)) {
+        setStatus("Message sent directly to Suraj's inbox!");
+        setForm({ name: "", email: "", subject: "", message: "" });
+      } else {
+        setStatus("Could not send right now. Please try again or use Email directly.");
+      }
+    } catch {
+      setStatus("Network error. Please try again or email mohantysuraj925@gmail.com.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -74,7 +96,9 @@ export default function Contact() {
             <input type="text" placeholder="Subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} />
             <textarea rows="6" placeholder="Your Message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} required></textarea>
             {status && <p style={{ fontSize: "13px", color: "#69d3b8", marginBottom: "10px" }}>{status}</p>}
-            <button type="submit"><FaPaperPlane /> Send Message</button>
+            <button type="submit" disabled={sending}>
+              <FaPaperPlane /> {sending ? "Sending..." : "Send Message"}
+            </button>
           </form>
         </div>
       </div>

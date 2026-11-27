@@ -58,6 +58,7 @@ export default function Footer() {
         <div className="footer-right">
           <p>&copy; 2026 Suraj Kumar Mohanty</p>
           <p>React + Vite</p>
+          <button type="button" onClick={() => window.print()} style={{ marginTop: "6px", background: "rgba(56,189,248,0.12)", border: "1px solid rgba(56,189,248,0.3)", color: "#7dd3fc", borderRadius: "8px", padding: "5px 10px", fontSize: "11.5px", fontWeight: 700, cursor: "pointer" }}>Print / Save PDF</button>
         </div>
       </div>
     </footer>
