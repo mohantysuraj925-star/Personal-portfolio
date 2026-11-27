@@ -1,6 +1,6 @@
 ﻿import { useState } from "react";
 import "./Footer.css";
-import { FaGithub, FaLinkedin, FaEnvelope, FaPhoneAlt, FaShareAlt, FaCheck } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaYoutube, FaInstagram, FaEnvelope, FaPhoneAlt, FaShareAlt, FaCheck } from "react-icons/fa";
 
 export default function Footer() {
   const [shared, setShared] = useState(false);
@@ -27,6 +27,8 @@ export default function Footer() {
             <a href="https://www.linkedin.com/in/suraj-kumar-mohanty-9a78b6427/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedin /></a>
             <a href="https://github.com/mohantysuraj925-star" target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub /></a>
             <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mohantysuraj925@gmail.com" target="_blank" rel="noreferrer" aria-label="Email"><FaEnvelope /></a>
+            <a href="https://www.youtube.com/@Surajmohanty25" target="_blank" rel="noreferrer" aria-label="YouTube"><FaYoutube /></a>
+            <a href="https://www.instagram.com/surajmohanty62/" target="_blank" rel="noreferrer" aria-label="Instagram"><FaInstagram /></a>
           </div>
         </div>
 
@@ -58,7 +60,6 @@ export default function Footer() {
         <div className="footer-right">
           <p>&copy; 2026 Suraj Kumar Mohanty</p>
           <p>React + Vite</p>
-          <button type="button" onClick={() => window.print()} style={{ marginTop: "6px", background: "rgba(56,189,248,0.12)", border: "1px solid rgba(56,189,248,0.3)", color: "#7dd3fc", borderRadius: "8px", padding: "5px 10px", fontSize: "11.5px", fontWeight: 700, cursor: "pointer" }}>Print / Save PDF</button>
         </div>
       </div>
     </footer>

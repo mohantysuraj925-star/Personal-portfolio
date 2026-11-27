@@ -245,7 +245,10 @@ html[data-lamp="on"] .contact-card:hover {
 }
 
 /* === FINAL 10 POLISH === */
-.hero-tilt:hover { transform: perspective(900px) rotateY(-4deg) rotateX(2deg) translateY(-6px) !important; }
+
 .contact-card { border-left: 3px solid transparent !important; }
 .contact-card:hover { border-left-color: #38bdf8 !important; }
 .top-button.show { box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18), 0 12px 26px rgba(6, 182, 212, 0.45) !important; }
+
+.learn-hover { display: none; font-style: normal; color: #38bdf8; }
+.skill-card:hover .learn-hover { display: inline; }

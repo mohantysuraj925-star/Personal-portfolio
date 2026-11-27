@@ -2,7 +2,7 @@
 import "./Home.css";
 import profile from "../assets/profile.jpg";
 import certificates from "../data/certificates.json";
-import { FaGithub, FaLinkedin, FaEnvelope, FaReact, FaJs, FaPython, FaHtml5, FaCss3Alt, FaGitAlt, FaDownload, FaTimes } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaEnvelope, FaYoutube, FaInstagram, FaReact, FaJs, FaPython, FaHtml5, FaCss3Alt, FaGitAlt, FaDownload, FaTimes } from "react-icons/fa";
 
 const ROLES = [
   "Full-Stack Developer",
@@ -77,11 +77,13 @@ export default function Home() {
           <a href="https://github.com/mohantysuraj925-star" target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub /></a>
           <a href="https://www.linkedin.com/in/suraj-kumar-mohanty-9a78b6427/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedin /></a>
           <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mohantysuraj925@gmail.com" target="_blank" rel="noreferrer" aria-label="Email"><FaEnvelope /></a>
+          <a href="https://www.youtube.com/@Surajmohanty25" target="_blank" rel="noreferrer" aria-label="YouTube"><FaYoutube /></a>
+          <a href="https://www.instagram.com/surajmohanty62/" target="_blank" rel="noreferrer" aria-label="Instagram"><FaInstagram /></a>
         </div>
       </div>
 
       <div className="hero-right">
-        <div className="profile-card hero-tilt">
+        <div className="profile-card">
           <img src={profile} alt="Suraj Kumar Mohanty" />
           <div className="tech-icons">
             {techIcons.map((t) => (
